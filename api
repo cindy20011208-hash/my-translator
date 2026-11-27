@@ -1,0 +1,13 @@
+import base64
+from openai import OpenAI
+
+client = OpenAI(base_url="https://api.tokenlab.amd.com/v1", api_key="YOUR_TOKEN_LAB_KEY")
+img = base64.b64encode(open("photo.jpg", "rb").read()).decode()
+resp = client.chat.completions.create(
+    model="Gemma-4-31B-IT",
+    messages=[{"role": "user", "content": [
+        {"type": "text", "text": "What is in this image?"},
+        {"type": "image_url", "image_url": {"url": f"data:image/jpeg;base64,{img}"}},
+    ]}],
+)
+print(resp.choices[0].message.content)
